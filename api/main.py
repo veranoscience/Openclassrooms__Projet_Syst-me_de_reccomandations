@@ -3,14 +3,18 @@ import numpy as np
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import List
+import os
 
-with open('../models/best_random_forest_model.pkl', 'rb') as f:
+_BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+_MODELS_DIR = os.path.join(_BASE_DIR, '..', 'models')
+
+with open(os.path.join(_MODELS_DIR, 'best_random_forest_model.pkl'), 'rb') as f:
     model = pickle.load(f)
 
-with open('../models/label_encoder_area.pkl', 'rb') as f:
+with open(os.path.join(_MODELS_DIR, 'label_encoder_area.pkl'), 'rb') as f:
     le_area = pickle.load(f)
 
-with open('../models/label_encoder_item.pkl', 'rb') as f:
+with open(os.path.join(_MODELS_DIR, 'label_encoder_item.pkl'), 'rb') as f:
     le_item = pickle.load(f)
 
 CROPS = list(le_item.classes_)
