@@ -1,0 +1,19 @@
+# Environnement virtuel
+.venv/
+
+# MLflow
+mlruns/
+
+# macOS
+.DS_Store
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Données brutes 
+src/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pkl
