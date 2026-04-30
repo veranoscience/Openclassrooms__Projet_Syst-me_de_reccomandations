@@ -1,4 +1,4 @@
-import pickle
+import joblib
 import numpy as np
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -8,14 +8,9 @@ import os
 _BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 _MODELS_DIR = os.path.join(_BASE_DIR, '..', 'models')
 
-with open(os.path.join(_MODELS_DIR, 'best_random_forest_model.pkl'), 'rb') as f:
-    model = pickle.load(f)
-
-with open(os.path.join(_MODELS_DIR, 'label_encoder_area.pkl'), 'rb') as f:
-    le_area = pickle.load(f)
-
-with open(os.path.join(_MODELS_DIR, 'label_encoder_item.pkl'), 'rb') as f:
-    le_item = pickle.load(f)
+model   = joblib.load(os.path.join(_MODELS_DIR, 'best_random_forest_model.pkl'))
+le_area = joblib.load(os.path.join(_MODELS_DIR, 'label_encoder_area.pkl'))
+le_item = joblib.load(os.path.join(_MODELS_DIR, 'label_encoder_item.pkl'))
 
 CROPS = list(le_item.classes_)
 year_default = 2013
@@ -48,9 +43,9 @@ class PredictOutput(BaseModel):
 # Fonction utilitaire pour faire les prédictions
 def make_prediction(input_data: PredictInput) -> float:
     if input_data.area not in le_area.classes_:
-        raise HTTPException(status_code=400, detail="Pays inconnu: {area}")
+        raise HTTPException(status_code=400, detail=f"Pays inconnu: {input_data.area}")
     if input_data.item not in le_item.classes_:
-        raise HTTPException(status_code=400, detail="Culture inconnue: {item}")
+        raise HTTPException(status_code=400, detail=f"Culture inconnue: {input_data.item}")
     area_encoded = le_area.transform([input_data.area])[0]
     item_encoded = le_item.transform([input_data.item])[0]
 
